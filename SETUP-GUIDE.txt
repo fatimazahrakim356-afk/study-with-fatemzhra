@@ -1,0 +1,50 @@
+STUDY WITH FATEMZHRA — PUBLISHING GUIDE
+========================================
+
+This is a working front-end starter. To make shared accounts, rooms, leaderboard and private inbox work for everyone, connect it to a Supabase project and publish it with GitHub Pages. The project is NOT live until you complete these steps.
+
+A) Create the database
+1. Open https://supabase.com and create a project.
+2. In the project, open SQL Editor -> New query.
+3. Copy all text from supabase-setup.sql, paste it, and click Run.
+4. Open Project Settings -> API. Copy the Project URL and the anon/public key.
+   NEVER use or share the service_role key.
+
+B) Enable login
+1. Supabase -> Authentication -> Providers.
+2. Enable Email.
+3. Enable Google if you want Google login. Follow Supabase's Google provider setup instructions to configure the Google OAuth client and authorized redirect URLs.
+4. Authentication -> URL Configuration: add the final GitHub Pages URL to Site URL and Redirect URLs.
+   Email confirmation may need to be completed before first login.
+
+C) Connect this site
+1. Open index.html in a text editor.
+2. Find:
+   const SUPABASE_URL="YOUR_SUPABASE_URL", SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+3. Replace the placeholders with your Supabase Project URL and anon/public key.
+4. Save index.html.
+
+Caution: The anon/public key is designed for browser use; database safety depends on the Row Level Security policies in supabase-setup.sql. Never put a service_role key in this file.
+
+D) Publish a public link with GitHub Pages
+1. Create a GitHub account if needed, then create a PUBLIC repository named study-with-fatemzhra.
+2. Upload index.html to the repository root.
+3. Open repository Settings -> Pages.
+4. Choose Deploy from a branch, branch main, folder /(root), then Save.
+5. Wait for GitHub Pages to publish. Your link will be:
+   https://YOUR-GITHUB-USERNAME.github.io/study-with-fatemzhra/
+6. Add this exact link to Supabase Authentication -> URL Configuration -> Redirect URLs and Site URL.
+
+WHAT WORKS AFTER SETUP
+- Email sign-up/login; Google login after OAuth setup.
+- Random draw cards (1–10 hours).
+- Focus timer; completed 25-minute focus blocks are recorded.
+- Profiles, weekly/monthly/all-time leaderboard, study room creation/joining by code, private notes inbox.
+
+IMPORTANT CURRENT LIMITATIONS
+- The random 1–10 hour card is a challenge goal; it is not an instruction to study continuously. Rest whenever needed.
+- The current timer records completed 25-minute blocks. The challenge timer can be started, but the full challenge duration is not yet saved as one single session if interrupted.
+- Study rooms support creation and joining by invite code, but do not yet include live audio/video or live presence indicators.
+- Private notes are visible only to the recipient under the included database policies.
+- Usernames should be unique. If a chosen username is already taken, choose another.
+- The app is a starter, not a professionally audited service. Keep personal details private and share the link only with people you trust.
