@@ -44,9 +44,9 @@ input,button,select{font:inherit;border-radius:12px;padding:11px 13px;border:1px
 </section>
 </main>
 <script>
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
-const OWNER_EMAIL = "PUT_YOUR_ACCOUNT_EMAIL_HERE";
+const SUPABASE_URL =  "https://vlhakrreiwnoxbugtrqs.supabase.co";
+const SUPABASE_ANON_KEY = sb_publishable_1-MDsC90VwX-FbS4H0LdwQ_M1g2HLrh;
+const OWNER_EMAIL = "fatimazahrakim356@gmail.com";
 const ready = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const client = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 let user=null, chosenMinutes=0, startedAt=null, timer=null;
