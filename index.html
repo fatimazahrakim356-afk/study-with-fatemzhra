@@ -2,89 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4eee5"><title>Study with fatemzhra</title>
+<title>Study with fatemzhra</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f4eee5;--paper:#fffdf9;--paper2:#eee5d9;--ink:#463d50;--muted:#918696;--purple:#b69bd7;--purple2:#e8def3;--deep:#8266a6;--pink:#f1dce5;--line:#e8dfd6;--green:#e3eee4;--shadow:0 12px 35px #55445e0d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:10px 14px;background:var(--purple2);color:var(--deep);font-weight:750}button.primary{background:var(--deep);color:white}button.ghost{background:transparent;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1120px)/2));border-bottom:1px solid var(--line);background:#f8f3ecdd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.logo{font-weight:900;font-size:20px;letter-spacing:-.7px}.logo span{color:var(--deep)}.tiny{font-size:12px;color:var(--muted)}
-.wrap{max-width:1120px;margin:auto;padding:26px 20px 70px}.hero{border-radius:26px;background:linear-gradient(115deg,#e9dfd4,#e9def3 75%,#f4e5e9);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:9px 0}.hero h1 span{color:#8c70ae}.hero p{margin:0;color:#74687b}.flower{font-size:62px}
-.nav{display:flex;gap:7px;overflow:auto;padding:4px 0 16px}.nav button{white-space:nowrap;background:transparent;color:var(--muted)}.nav button.active{background:var(--purple2);color:var(--deep)}
-.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:var(--shadow);margin-bottom:15px}.card h2{font-size:18px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1}.field{width:100%;border:1px solid var(--line);background:white;border-radius:12px;padding:11px 12px;outline-color:var(--purple);color:var(--ink)}.fieldrow{display:flex;gap:8px;margin-top:10px}.fieldrow .field{min-width:0;flex:1}
-.auth{max-width:470px;margin:8vh auto;padding:25px}.auth h1{margin:0 0 6px}.auth .field{margin:7px 0}.hide{display:none!important}.tag{background:var(--purple2);color:var(--deep);padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.drawcard{min-height:112px;background:linear-gradient(145deg,#f0e8f5,#eee4d8);border:1px solid #e2d7e8;border-radius:16px;color:#947ab1;font-size:28px;display:grid;place-items:center;transition:.15s}.drawcard:hover{transform:translateY(-3px)}.drawcard small{display:block;font-size:11px;color:#897d91}.result{text-align:center;padding:16px;background:#f2ebf7;border-radius:17px;margin-top:13px}.result strong{font-size:36px;color:var(--deep)}
-.timer{text-align:center;padding:20px;background:#f8f3ec;border-radius:17px}.clock{font-size:48px;font-weight:850;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f3ec;border-radius:14px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
-.listitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.rank{width:30px;height:30px;border-radius:10px;background:var(--purple2);display:grid;place-items:center;font-weight:800;color:var(--deep)}.avatar{width:35px;height:35px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#886b89;font-weight:800}
-.room{border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0;background:#fff}.roomcode{font-weight:900;letter-spacing:2px;color:var(--deep)}
-textarea.field{min-height:95px;resize:vertical}.notice{padding:12px;border-radius:13px;background:#f8f1e8;color:#786c7d;font-size:13px}.empty{text-align:center;padding:20px;color:var(--muted)}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.hero{padding:22px}.flower{font-size:48px}.wrap{padding:18px 13px 50px}header{padding:0 14px}.clock{font-size:42px}}
-</style></head>
+:root{--bg:#faf7f2;--ink:#493e54;--muted:#887d8d;--lav:#e8ddf3;--deep:#80669b;--pink:#f5e2e8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
+header{padding:24px 18px;text-align:center;background:linear-gradient(135deg,#f4e8ed,#eee6f7)}
+h1{font-family:Georgia,serif;font-size:clamp(28px,7vw,42px);margin:4px 0}header p{margin:5px;color:var(--muted)}
+main{max-width:960px;margin:20px auto;padding:0 14px 40px}.panel{background:#fff;border:1px solid #eee5ef;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 20px #5b45600b}
+h2{font:22px Georgia;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+input,button,select{font:inherit;border-radius:12px;padding:11px 13px;border:1px solid #e5dbe9}input{width:100%;margin:5px 0;background:#fff}button{background:var(--deep);color:#fff;border:0;cursor:pointer;margin:5px 4px 5px 0}button.alt{background:var(--lav);color:var(--ink)}button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.tile{background:#f7f1fa;border:1px solid #e9dff0;border-radius:15px;padding:15px;text-align:center}.tile strong{display:block;font-size:24px;color:var(--deep)}
+#app{display:none}.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tabs button{white-space:nowrap}.hidden{display:none}.notice{padding:10px;border-radius:12px;background:#f7f0fa;color:#675274;margin:8px 0}.entry{padding:10px;border-bottom:1px solid #eee8f0}.entry:last-child{border:0}a{color:var(--deep)}
+</style>
+</head>
 <body>
-<header><div><div class="logo">Study with <span>fatemzhra</span> ✿</div><div class="tiny">a cozy place to grow, one session at a time</div></div><div class="row"><span id="userLabel" class="tiny">Guest mode</span><button id="signOut" class="ghost hide">Sign out</button></div></header>
-<main class="wrap">
-<section id="authView" class="card auth">
-  <div class="tag">WELCOME TO OUR STUDY CORNER</div><h1>Let's study together 🌷</h1><p class="muted">Sign in to save your focus time, join rooms and appear on the leaderboard.</p>
-  <button class="primary" id="googleBtn" style="width:100%;margin:8px 0">Continue with Google</button>
-  <div class="tiny" style="text-align:center;margin:8px">or continue with email</div>
-  <input class="field" id="email" type="email" placeholder="Email address">
-  <input class="field" id="password" type="password" placeholder="Password (at least 6 characters)">
-  <div class="row"><button class="primary grow" id="emailSignIn">Log in</button><button class="grow" id="emailSignUp">Create account</button></div>
-  <p class="muted" id="authMsg">Google sign-in needs Google enabled in the project setup guide.</p>
+<header><div>✿ study softly, grow steadily ✿</div><h1>Study with fatemzhra</h1><p>A little corner to focus, grow & celebrate together 💜</p></header>
+<main>
+<section id="auth" class="panel">
+<h2>Welcome to our study corner</h2><p class="muted">Create an account or sign in with your email.</p>
+<input id="email" type="email" placeholder="Email address"><input id="password" type="password" placeholder="Password (at least 6 characters)">
+<div class="row"><button id="signup">Create account</button><button id="signin" class="alt">Sign in</button></div>
+<div id="authmsg" class="notice">Connect your account to join the study community.</div>
 </section>
-<div id="appView" class="hide">
-<section class="hero"><div><span class="tag">YOUR STUDY COMMUNITY</span><h1>Little by little,<br><span>you are getting there.</span></h1><p>Focus softly. Celebrate every page. Cheer each other on.</p></div><div class="flower">📚🌷</div></section>
-<nav class="nav" id="nav">
-<button class="active" data-tab="draw">🎴 Draw</button><button data-tab="room">🫧 Study rooms</button><button data-tab="rank">🏆 Ranking</button><button data-tab="profile">♡ Profile</button><button data-tab="notes">💌 My messages</button>
-</nav>
-<section class="panel active" id="draw">
-<div class="grid">
-<div class="card"><h2>🎴 Pick a mystery card</h2><p class="muted">Tap any card. It will randomly choose your study challenge from 1 to 10 hours.</p>
-<div class="cards" id="drawCards"></div><div class="result" id="drawResult"><span class="muted">Your next challenge is waiting…</span></div>
-<p class="muted">A challenge is a goal, not a rule. You can stop, rest, or choose a shorter session whenever you need.</p></div>
-<div class="card"><h2>⏳ Focus timer</h2><div class="timer"><div class="muted" id="timerMode">Ready when you are</div><div class="clock" id="clock">25:00</div><div class="row" style="justify-content:center;margin-top:10px"><button class="primary" id="timerStart">Start</button><button id="timerReset">Reset</button><button id="timerBreak">5 min break</button></div></div><div class="stats" style="margin-top:14px"><div class="stat"><strong id="todayHours">0</strong><span>Today · hours</span></div><div class="stat"><strong id="weekHours">0</strong><span>This week · hours</span></div><div class="stat"><strong id="allHours">0</strong><span>Total · hours</span></div></div></div>
-</div></section>
-<section class="panel" id="room"><div class="grid"><div class="card"><h2>🫧 Create a study room</h2><p class="muted">Make a room and share its invite code with your friends.</p><input id="roomName" class="field" placeholder="Room name e.g. PC girls study club"><button id="createRoom" class="primary" style="margin-top:10px">Create room</button><div class="notice" style="margin-top:14px">Rooms are for studying together. Your focus sessions are counted on your own profile.</div></div><div class="card"><h2>Join a room</h2><input id="joinCode" class="field" placeholder="Enter invite code"><button id="joinRoom" style="margin-top:10px">Join with code</button></div></div><div class="card"><h2>My study rooms</h2><div id="roomList" class="empty">Sign in to see your rooms.</div></div></section>
-<section class="panel" id="rank"><div class="card"><div class="row between"><h2>🏆 Study leaderboard</h2><span class="tag">All members</span></div><p class="muted">Ranked by recorded focus hours.</p><div class="row"><button class="active" data-period="week">This week</button><button data-period="month">This month</button><button data-period="all">All time</button></div><div id="leaderboard" class="empty">Loading ranking…</div></div></section>
-<section class="panel" id="profile"><div class="grid"><div class="card"><h2>♡ My profile</h2><div class="row"><div class="avatar" id="avatar">F</div><div><strong id="profileName">Study member</strong><div class="muted" id="profileEmail"></div></div></div><label class="tiny">Display name</label><input class="field" id="displayName" placeholder="Your study name"><label class="tiny">Instagram username (optional)</label><input class="field" id="instagram" placeholder="@username"><button class="primary" id="saveProfile" style="margin-top:10px">Save profile</button></div><div class="card"><h2>📈 My achievements</h2><div class="stats"><div class="stat"><strong id="profileWeek">0h</strong><span>This week</span></div><div class="stat"><strong id="profileMonth">0h</strong><span>This month</span></div><div class="stat"><strong id="profileAll">0h</strong><span>All time</span></div></div><p class="muted">Every completed focus session adds to your study story.</p><div id="badges" class="row"></div></div></div></section>
-<section class="panel" id="notes"><div class="card"><h2>💌 A little space just for you</h2><p class="muted">Messages left for you by other signed-in members. Only you can read your inbox.</p><div id="inbox" class="empty">Your private inbox will appear here.</div></div><div class="card"><h2>Leave a note for a friend</h2><input id="toUser" class="field" placeholder="Friend's exact username"><textarea id="noteText" class="field" placeholder="Write a kind little message…"></textarea><button class="primary" id="sendNote" style="margin-top:9px">Send private note</button><p class="muted">Send only kind, respectful messages. The recipient is the only person who can read the note.</p></div></section>
-</div></main><footer>Study with fatemzhra · beige days & lavender dreams ♡</footer>
+<section id="app">
+<div class="panel row" style="align-items:center"><div><strong id="welcome">Welcome!</strong><div class="muted" id="useremail"></div></div><button id="logout" class="alt">Sign out</button></div>
+<nav class="tabs"><button data-tab="home">Home</button><button data-tab="rooms">Study rooms</button><button data-tab="leaderboard">Leaderboard</button><button data-tab="profile">My profile</button><button data-tab="inbox">Private inbox</button></nav>
+<section id="home" class="panel">
+<h2>Your study session</h2><p class="muted">Pick a mystery card and start a focused session.</p>
+<div class="grid" id="cards"></div><div class="notice" id="chosen">Choose a card to reveal your study time.</div>
+<div class="row"><button id="start">Start session</button><button id="finish" class="alt" disabled>Finish & save</button></div>
+<div class="tile"><strong id="clock">00:00:00</strong><span class="muted">session timer</span></div>
+<div class="grid"><div class="tile"><strong id="myhours">0</strong><span class="muted">my hours logged</span></div><div class="tile"><strong id="mycount">0</strong><span class="muted">sessions</span></div></div>
+</section>
+<section id="rooms" class="panel hidden"><h2>Study rooms</h2><p class="muted">Create a room or join with an invite code.</p>
+<div class="row"><input id="roomname" placeholder="Room name"><button id="createRoom">Create room</button></div>
+<div class="row"><input id="roomcode" placeholder="Invite code"><button id="joinRoom" class="alt">Join room</button></div><div id="roomlist"></div></section>
+<section id="leaderboard" class="panel hidden"><h2>Community leaderboard</h2><div id="leaders"></div></section>
+<section id="profile" class="panel hidden"><h2>My profile</h2><input id="username" placeholder="Choose a username"><input id="instagram" placeholder="Instagram (optional)"><button id="saveProfile">Save profile</button><div id="profilemsg" class="muted"></div><h2 style="margin-top:20px">My recent sessions</h2><div id="history"></div></section>
+<section id="inbox" class="panel hidden"><h2>Private inbox</h2><p class="muted">This inbox is reserved for messages addressed to the site owner.</p><div id="messages"></div></section>
+</section>
+</main>
 <script>
-const SUPABASE_URL="YOUR_SUPABASE_URL", SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
-const configured=!SUPABASE_URL.startsWith("YOUR_")&&!SUPABASE_ANON_KEY.startsWith("YOUR_");
-const sb=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let user=null,profile=null,seconds=1500,timer=null,breakMode=false,period='week';
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const OWNER_EMAIL = "PUT_YOUR_ACCOUNT_EMAIL_HERE";
+const ready = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+const client = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let user=null, chosenMinutes=0, startedAt=null, timer=null;
 const $=id=>document.getElementById(id);
-function msg(t){$('authMsg').textContent=t}
-function showAuth(){ $('authView').classList.remove('hide');$('appView').classList.add('hide');$('signOut').classList.add('hide');$('userLabel').textContent='Guest mode'}
-function showApp(){ $('authView').classList.add('hide');$('appView').classList.remove('hide');$('signOut').classList.remove('hide');$('userLabel').textContent=profile?.username||user.email}
-function friendlyError(e){return e?.message||'Something went wrong. Please try again.'}
-$('googleBtn').onclick=async()=>{if(!sb)return msg('To activate sign-in, follow SETUP-GUIDE.txt and add your Supabase project keys.');let {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)msg(friendlyError(error))};
-$('emailSignUp').onclick=async()=>{if(!sb)return msg('Connect Supabase first using the setup guide.');let {data,error}=await sb.auth.signUp({email:$('email').value,password:$('password').value});msg(error?friendlyError(error):'Account created! Check your email to confirm, then log in.')};
-$('emailSignIn').onclick=async()=>{if(!sb)return msg('Connect Supabase first using the setup guide.');let {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)msg(friendlyError(error))};
-$('signOut').onclick=async()=>{if(sb)await sb.auth.signOut();user=null;showAuth()};
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='rank')loadRank();if(b.dataset.tab==='room')loadRooms();if(b.dataset.tab==='notes')loadInbox();if(b.dataset.tab==='profile')loadProfile()});
-function makeCards(){let root=$('drawCards');for(let i=0;i<10;i++){let b=document.createElement('button');b.className='drawcard';b.innerHTML='✧<small>mystery card</small>';b.onclick=()=>draw();root.append(b)}}
-function draw(){let n=Math.floor(Math.random()*10)+1;$('drawResult').innerHTML='<strong>'+n+' hour'+(n>1?'s':'')+'</strong><div>your random study challenge ✨</div><button id="useChallenge" style="margin-top:10px">Start a focus session</button>'; $('useChallenge').onclick=()=>{seconds=n*3600;breakMode=false;showClock();$('timerMode').textContent='Challenge · '+n+' hours';document.querySelector('[data-tab="draw"]').click();};}
+function say(id,msg){$(id).textContent=msg}
+function showAuth(msg){say("authmsg",msg)}
+async function authAction(kind){if(!client){showAuth("The site owner still needs to add the Supabase project URL and publishable key.");return}
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){showAuth("Enter your email and password first.");return}
+ const result=kind==="signup"?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});
+ if(result.error){showAuth(result.error.message);return}
+ if(kind==="signup"&&!result.data.session){showAuth("Account created! Check your email to confirm, then sign in.");return}
+ showAuth("You're signed in!"); await loadUser();
+}
+$("signup").onclick=()=>authAction("signup");$("signin").onclick=()=>authAction("signin");
+async function loadUser(){if(!client)return;const {data}=await client.auth.getSession();user=data.session?.user||null;
+ $("auth").style.display=user?"none":"block";$("app").style.display=user?"block":"none";
+ if(!user)return;say("useremail",user.email||"");say("welcome","Welcome to your study corner ✿");
+ await loadProfile();await refreshStats();await loadRooms();await loadLeaderboard();await loadInbox();}
+$("logout").onclick=async()=>{await client.auth.signOut();location.reload()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("#app>section").forEach(s=>s.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden")});
+function makeCards(){const root=$("cards");root.innerHTML="";for(let i=1;i<=10;i++){const b=document.createElement("button");b.className="tile";b.innerHTML=`<strong>?</strong><span>mystery card ${i}</span>`;b.onclick=()=>{chosenMinutes=i*60;say("chosen",`Your card revealed: ${i} hour${i>1?"s":""}!`);[...root.children].forEach(x=>x.disabled=true);b.innerHTML=`<strong>${i}h</strong><span>your focus time</span>`};root.append(b)}}
 makeCards();
-function showClock(){$('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
-function stopTimer(){clearInterval(timer);timer=null;$('timerStart').textContent='Start'}
-$('timerStart').onclick=()=>{if(timer){stopTimer();return} $('timerStart').textContent='Pause';timer=setInterval(async()=>{seconds--;showClock();if(seconds<=0){stopTimer();if(!breakMode){await saveSession(25);alert('Session complete! Take a little break 🌷')}else alert('Break complete!');}},1000)};
-$('timerReset').onclick=()=>{stopTimer();seconds=1500;breakMode=false;$('timerMode').textContent='Ready when you are';showClock()};
-$('timerBreak').onclick=()=>{stopTimer();seconds=300;breakMode=true;$('timerMode').textContent='Little break';showClock()};
-async function saveSession(minutes){if(!sb||!user)return;let {error}=await sb.from('study_sessions').insert({user_id:user.id,minutes});if(error)alert('Could not save session: '+error.message);await refreshStats()}
-async function refreshStats(){if(!sb||!user)return;let {data}=await sb.from('study_sessions').select('minutes,created_at').eq('user_id',user.id);let arr=data||[],now=new Date(),week=new Date();week.setDate(now.getDate()-7);let month=new Date(now.getFullYear(),now.getMonth(),1);let sum=a=>a.reduce((s,x)=>s+x.minutes,0)/60;let w=sum(arr.filter(x=>new Date(x.created_at)>=week)),m=sum(arr.filter(x=>new Date(x.created_at)>=month)),a=sum(arr);$('todayHours').textContent=sum(arr.filter(x=>new Date(x.created_at).toDateString()===now.toDateString())).toFixed(1);$('weekHours').textContent=w.toFixed(1);$('allHours').textContent=a.toFixed(1);$('profileWeek').textContent=w.toFixed(1)+'h';$('profileMonth').textContent=m.toFixed(1)+'h';$('profileAll').textContent=a.toFixed(1)+'h';}
-async function loadProfile(){if(!sb||!user)return;let {data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();profile=data||profile||{};$('profileName').textContent=profile.username||user.email;$('profileEmail').textContent=user.email;$('displayName').value=profile.username||'';$('instagram').value=profile.instagram||'';$('avatar').textContent=(profile.username||'F').slice(0,1).toUpperCase();$('badges').innerHTML='<span class="tag">🌱 Getting started</span>';await refreshStats()}
-$('saveProfile').onclick=async()=>{if(!sb||!user)return;let payload={id:user.id,username:$('displayName').value.trim()||'Study member',instagram:$('instagram').value.trim()};let {error}=await sb.from('profiles').upsert(payload);alert(error?friendlyError(error):'Profile saved!');if(!error)loadProfile()};
-async function loadRank(){if(!sb){$('leaderboard').textContent='Connect the database to activate the shared leaderboard.';return}let since=new Date();if(period==='week')since.setDate(since.getDate()-7);else if(period==='month')since=new Date(since.getFullYear(),since.getMonth(),1);else since=new Date(2000,0,1);let {data,error}=await sb.from('study_sessions').select('user_id,minutes,created_at').gte('created_at',since.toISOString());if(error){$('leaderboard').textContent=error.message;return}let sums={};(data||[]).forEach(x=>sums[x.user_id]=(sums[x.user_id]||0)+x.minutes);let ids=Object.keys(sums);if(!ids.length){$('leaderboard').innerHTML='<div class="empty">No study hours recorded yet. Be the first! 🌷</div>';return}let {data:ps}=await sb.from('profiles').select('id,username').in('id',ids);let names={};(ps||[]).forEach(p=>names[p.id]=p.username);$('leaderboard').innerHTML='';ids.sort((a,b)=>sums[b]-sums[a]).forEach((id,i)=>{let d=document.createElement('div');d.className='listitem';d.innerHTML='<div class="row"><div class="rank">'+(i+1)+'</div><strong></strong></div><strong>'+(sums[id]/60).toFixed(1)+' h</strong>';d.querySelector('strong').textContent=names[id]||'Study member';$('leaderboard').append(d)})}
-document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.classList.remove('primary'));b.classList.add('primary');loadRank()});
-async function loadRooms(){if(!sb||!user){$('roomList').textContent='Connect the database to create and join rooms.';return}let {data,error}=await sb.from('room_members').select('room_id,rooms(id,name,invite_code)').eq('user_id',user.id);if(error){$('roomList').textContent=error.message;return}let list=$('roomList');list.innerHTML='';if(!data?.length){list.innerHTML='<div class="empty">No rooms yet. Create one and invite your friends!</div>';return}data.forEach(x=>{let r=x.rooms;if(!r)return;let d=document.createElement('div');d.className='room';d.innerHTML='<strong></strong><div class="muted">Invite code: <span class="roomcode"></span></div>';d.querySelector('strong').textContent=r.name;d.querySelector('.roomcode').textContent=r.invite_code;list.append(d)})}
-$('createRoom').onclick=async()=>{if(!sb||!user)return alert('Please connect the database and sign in first.');let name=$('roomName').value.trim();if(!name)return;let code=Math.random().toString(36).slice(2,8).toUpperCase();let {data,error}=await sb.from('rooms').insert({name,invite_code:code,created_by:user.id}).select().single();if(error)return alert(friendlyError(error));let {error:e2}=await sb.from('room_members').insert({room_id:data.id,user_id:user.id});alert(e2?friendlyError(e2):'Room created! Share code: '+code);loadRooms()};
-$('joinRoom').onclick=async()=>{if(!sb||!user)return alert('Please sign in first.');let code=$('joinCode').value.trim().toUpperCase();let {data,error}=await sb.from('rooms').select('id').eq('invite_code',code).maybeSingle();if(error||!data)return alert('Room code not found.');let {error:e}=await sb.from('room_members').upsert({room_id:data.id,user_id:user.id});alert(e?friendlyError(e):'You joined the room!');loadRooms()};
-async function loadInbox(){if(!sb||!user){$('inbox').textContent='Connect the database to activate your private inbox.';return}let {data,error}=await sb.from('private_notes').select('id,sender_id,message,created_at').eq('recipient_id',user.id).order('created_at',{ascending:false});let el=$('inbox');el.innerHTML='';if(error){el.textContent=error.message;return}if(!data?.length){el.innerHTML='No notes yet. Your inbox is waiting for a little kindness 💌';return}for(let n of data){let d=document.createElement('div');d.className='room';let p=document.createElement('p');p.textContent=n.message;let small=document.createElement('div');small.className='tiny';small.textContent=new Date(n.created_at).toLocaleString();d.append(p,small);el.append(d)}}
-$('sendNote').onclick=async()=>{if(!sb||!user)return alert('Please sign in first.');let username=$('toUser').value.trim(),message=$('noteText').value.trim();if(!username||!message)return;let {data,error}=await sb.from('profiles').select('id').eq('username',username).maybeSingle();if(error||!data)return alert('Could not find that exact username.');let {error:e}=await sb.from('private_notes').insert({sender_id:user.id,recipient_id:data.id,message});alert(e?friendlyError(e):'Private note sent 💌');if(!e)$('noteText').value=''};
-async function init(){if(!sb){showAuth();msg('Preview mode: follow SETUP-GUIDE.txt to connect Google/email sign-in and shared features.');return}let {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await loadProfile();showApp()}sb.auth.onAuthStateChange(async(_event,session)=>{user=session?.user||null;if(user){await loadProfile();showApp()}else showAuth()})}
-init();showClock();
-</script></body></html>
+function tick(){const s=Math.floor((Date.now()-startedAt)/1000);$("clock").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")}
+$("start").onclick=()=>{if(!chosenMinutes){say("chosen","Pick a mystery card first.");return}startedAt=Date.now();$("start").disabled=true;$("finish").disabled=false;timer=setInterval(tick,1000)};
+$("finish").onclick=async()=>{if(!startedAt||!user)return;clearInterval(timer);const minutes=Math.max(1,Math.min(600,Math.round((Date.now()-startedAt)/60000)));const {error}=await client.from("study_sessions").insert({user_id:user.id,minutes});if(error){alert(error.message);return}startedAt=null;chosenMinutes=0;$("start").disabled=false;$("finish").disabled=true;$("clock").textContent="00:00:00";say("chosen",`Saved ${minutes} focused minutes. Well done!`);makeCards();await refreshStats();await loadLeaderboard()};
+async function loadProfile(){const {data}=await client.from("profiles").select("*").eq("id",user.id).maybeSingle();if(data){$("username").value=data.username||"";$("instagram").value=data.instagram||""}}
+$("saveProfile").onclick=async()=>{const username=$("username").value.trim();if(!username){say("profilemsg","Please choose a username.");return}const {error}=await client.from("profiles").upsert({id:user.id,username,instagram:$("instagram").value.trim()||null});say("profilemsg",error?error.message:"Profile saved ✿");await loadLeaderboard()};
+async function refreshStats(){const {data,error}=await client.from("study_sessions").select("minutes,created_at").eq("user_id",user.id).order("created_at",{ascending:false});if(error)return;const total=(data||[]).reduce((a,x)=>a+x.minutes,0);say("myhours",(total/60).toFixed(1));say("mycount",String(data.length));$("history").innerHTML=(data||[]).slice(0,12).map(x=>`<div class="entry">${new Date(x.created_at).toLocaleString()} · ${x.minutes} minutes</div>`).join("")||"No sessions yet."}
+async function loadLeaderboard(){const {data,error}=await client.from("study_sessions").select("user_id,minutes,profiles(username)");if(error){$("leaders").textContent=error.message;return}const totals={};(data||[]).forEach(x=>{const name=x.profiles?.username||"Student";totals[name]=(totals[name]||0)+x.minutes});const sorted=Object.entries(totals).sort((a,b)=>b[1]-a[1]);$("leaders").innerHTML=sorted.map(([n,m],i)=>`<div class="entry">${i+1}. <b>${escapeHtml(n)}</b> — ${(m/60).toFixed(1)} hours</div>`).join("")||"No study hours yet. Be the first!"}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadRooms(){const {data,error}=await client.from("rooms").select("name,invite_code,created_at").order("created_at",{ascending:false});$("roomlist").innerHTML=error?error.message:(data||[]).map(r=>`<div class="entry"><b>${escapeHtml(r.name)}</b> · code: <b>${escapeHtml(r.invite_code)}</b></div>`).join("")||"No rooms yet."}
+$("createRoom").onclick=async()=>{const name=$("roomname").value.trim();if(!name)return;const code=Math.random().toString(36).slice(2,8).toUpperCase();const {error}=await client.from("rooms").insert({name,invite_code:code,created_by:user.id});if(error){alert(error.message);return}$("roomname").value="";await loadRooms()};
+$("joinRoom").onclick=async()=>{const code=$("roomcode").value.trim().toUpperCase();const {data,error}=await client.from("rooms").select("id").eq("invite_code",code).maybeSingle();if(error||!data){alert("Room code not found.");return}const {error:e}=await client.from("room_members").upsert({room_id:data.id,user_id:user.id});alert(e?e.message:"You joined the room!");await loadRooms()};
+async function loadInbox(){if(!OWNER_EMAIL||OWNER_EMAIL.includes("PUT_")){$("messages").textContent="Owner inbox is not configured yet.";return}
+ if(user.email?.toLowerCase()!==OWNER_EMAIL.toLowerCase()){$("messages").textContent="This inbox is only visible to the site owner.";return}
+ const {data,error}=await client.from("private_notes").select("message,created_at,sender_id").eq("recipient_id",user.id).order("created_at",{ascending:false});$("messages").innerHTML=error?error.message:(data||[]).map(m=>`<div class="entry">${escapeHtml(m.message)}<div class="muted">${new Date(m.created_at).toLocaleString()}</div></div>`).join("")||"Your inbox is empty."}
+if(ready){client.auth.onAuthStateChange(()=>setTimeout(loadUser,0));loadUser()}else{showAuth("Almost ready! The site needs its Supabase URL and publishable key added by the owner.");}
+</script>
+</body></html>
